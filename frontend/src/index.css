@@ -1,0 +1,57 @@
+:root {
+  --slate: #202124;
+  --ink: #e8eaed;
+  --ink-strong: #f8f9fa;
+  --muted: #bdc1c6;
+  --line: #3c4043;
+  --line-strong: #5f6368;
+  --blue: #4285f4;
+  --red: #ea4335;
+  --yellow: #fbbc04;
+  --green: #34a853;
+
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', system-ui, sans-serif;
+  --mono: 'Roboto Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+  background: var(--slate);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--slate);
+}
+
+/* Brand pieces shared by every page; pages size them through the custom properties. */
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.46em;
+  font: 600 var(--lockup-size, 1rem) / 1 var(--display);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.mark {
+  height: 1.23em;
+}
+
+.rule {
+  height: var(--rule-h, 6px);
+  background: linear-gradient(
+    90deg,
+    var(--blue) 0 25%,
+    var(--red) 25% 50%,
+    var(--yellow) 50% 75%,
+    var(--green) 75%
+  );
+}

@@ -1,0 +1,150 @@
+{
+  "event": {
+    "status": "RUNNING",
+    "startTime": "2026-12-12T14:00:00Z",
+    "endTime": "2026-12-12T16:00:00Z",
+    "serverTime": "2026-12-12T15:12:30Z",
+    "isLeaderboardVisible": false
+  },
+  "teams": [
+    {
+      "id": "team-1",
+      "name": "Code Benders",
+      "repoName": "code-benders",
+      "repoUrl": "https://github.com/org-name/code-benders",
+      "repoCreated": true,
+      "language": "Python",
+      "commitCount": 14,
+      "lastCommit": {
+        "hash": "a1b2c3d",
+        "message": "feat: core feature completed",
+        "author": "ahmetyilmaz",
+        "timestamp": "2026-12-12T15:10:05Z"
+      },
+      "contributors": ["ahmetyilmaz", "aysekaya", "mehmetdemir"],
+      "stages": {
+        "ideaDefined": true,
+        "repoCreated": true,
+        "firstWorkingVersion": true,
+        "mainFeatureDone": true,
+        "demoReady": false,
+        "submitted": false
+      }
+    },
+    {
+      "id": "team-2",
+      "name": "Syntax Error",
+      "repoName": "syntax-error",
+      "repoUrl": null,
+      "repoCreated": false,
+      "language": "TypeScript",
+      "commitCount": 0,
+      "lastCommit": null,
+      "contributors": [],
+      "stages": {
+        "ideaDefined": true,
+        "repoCreated": false,
+        "firstWorkingVersion": false,
+        "mainFeatureDone": false,
+        "demoReady": false,
+        "submitted": false
+      }
+    },
+    {
+      "id": "team-3",
+      "name": "Null Pointers",
+      "repoName": "null-pointers",
+      "repoUrl": "https://github.com/org-name/null-pointers",
+      "repoCreated": true,
+      "language": "TypeScript",
+      "commitCount": 9,
+      "lastCommit": {
+        "hash": "9f8e7d6",
+        "message": "fix: login redirect loop",
+        "author": "elifsahin",
+        "timestamp": "2026-12-12T15:06:41Z"
+      },
+      "contributors": ["elifsahin", "canozturk"],
+      "stages": {
+        "ideaDefined": true,
+        "repoCreated": true,
+        "firstWorkingVersion": true,
+        "mainFeatureDone": false,
+        "demoReady": false,
+        "submitted": false
+      }
+    },
+    {
+      "id": "team-4",
+      "name": "Byte Me",
+      "repoName": "byte-me",
+      "repoUrl": "https://github.com/org-name/byte-me",
+      "repoCreated": true,
+      "language": "Python",
+      "commitCount": 21,
+      "lastCommit": {
+        "hash": "4c5d6e7",
+        "message": "add scoring endpoint and wire it into the results page with caching",
+        "author": "burakcelik",
+        "timestamp": "2026-12-12T15:11:48Z"
+      },
+      "contributors": ["burakcelik", "zeyneparslan", "emrekoc", "selinaydin"],
+      "stages": {
+        "ideaDefined": true,
+        "repoCreated": true,
+        "firstWorkingVersion": true,
+        "mainFeatureDone": false,
+        "demoReady": false,
+        "submitted": false
+      }
+    },
+    {
+      "id": "team-5",
+      "name": "Kahve & Kod",
+      "repoName": "kahve-ve-kod",
+      "repoUrl": "https://github.com/org-name/kahve-ve-kod",
+      "repoCreated": true,
+      "language": "JavaScript",
+      "commitCount": 5,
+      "lastCommit": {
+        "hash": "1a2b3c4",
+        "message": "init vite app",
+        "author": "denizyildiz",
+        "timestamp": "2026-12-12T14:54:12Z"
+      },
+      "contributors": ["denizyildiz"],
+      "stages": {
+        "ideaDefined": true,
+        "repoCreated": true,
+        "firstWorkingVersion": false,
+        "mainFeatureDone": false,
+        "demoReady": false,
+        "submitted": false
+      }
+    },
+    {
+      "id": "team-6",
+      "name": "Merge Conflict",
+      "repoName": "merge-conflict",
+      "repoUrl": "https://github.com/org-name/merge-conflict",
+      "repoCreated": true,
+      "language": "TypeScript",
+      "commitCount": 17,
+      "lastCommit": {
+        "hash": "7e6d5c4",
+        "message": "Merge branch 'ui' into main",
+        "author": "keremdogan",
+        "timestamp": "2026-12-12T15:09:20Z"
+      },
+      "contributors": ["keremdogan", "irempolat", "onurgunes"],
+      "stages": {
+        "ideaDefined": true,
+        "repoCreated": true,
+        "firstWorkingVersion": true,
+        "mainFeatureDone": true,
+        "demoReady": true,
+        "submitted": false
+      }
+    }
+  ]
+}

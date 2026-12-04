@@ -17,3 +17,7 @@ venv/
 # System ve Editor files
 .DS_Store
 Thumbs.db
+# Local design notes (not shared)
+PRODUCT.md
+DESIGN.md
+.impeccable/
