@@ -1,0 +1,191 @@
+/* Builds on Board.css: same header, unit (--u) and table, plus the locked state and the reveal. */
+
+.standings .head {
+  grid-template-columns: 1fr;
+}
+
+.c-rank { width: 9%; }
+.c-score { width: 13%; }
+.c-total { width: 15%; }
+
+.lb-rank {
+  font: 500 calc(var(--u) * 4.4) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+/* Rank sits right-aligned in its column; give the team name room after it. */
+.standings td.lb-rank,
+.standings th:first-child {
+  padding-right: calc(var(--u) * 3.4);
+}
+
+.lb-score {
+  font: 500 calc(var(--u) * 3.2) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-total {
+  font: 500 calc(var(--u) * 5.2) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+
+/* The reveal: last place lands first, the winner last, then the winner's row
+   lights up like a changed row on the live board and fades back. */
+.standings tbody tr {
+  animation: reveal 700ms var(--ease-out) both;
+  animation-delay: calc((var(--rows) - var(--i)) * 450ms + 300ms);
+}
+
+.standings tbody tr.winner {
+  animation-name: reveal, winner;
+  animation-duration: 700ms, 9s;
+  animation-timing-function: var(--ease-out), linear;
+}
+
+.standings tr.winner .lb-total {
+  color: inherit;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * 2));
+  }
+}
+
+@keyframes winner {
+  0%,
+  85% {
+    background: var(--yellow);
+    color: var(--slate);
+  }
+}
+
+.locked {
+  align-self: center;
+  justify-self: center;
+  width: min(100% - 2.5rem, calc(var(--u) * 80));
+  padding-block: calc(var(--u) * 4);
+  text-align: center;
+}
+
+.locked__icon {
+  width: calc(var(--u) * 7);
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.locked h2 {
+  margin: calc(var(--u) * 2) 0 0;
+  font: 700 calc(var(--u) * 7) / 1 var(--display);
+  text-transform: uppercase;
+  color: var(--ink-strong);
+}
+
+.locked > p {
+  margin: calc(var(--u) * 1.6) 0 0;
+  font: 500 calc(var(--u) * 2.6) / 1.3 var(--body);
+  color: var(--muted);
+}
+
+.locked__form {
+  display: grid;
+  gap: calc(var(--u) * 1.2);
+  max-width: 30rem;
+  margin: calc(var(--u) * 6) auto 0;
+  text-align: left;
+}
+
+.locked__label {
+  font: 600 0.85rem / 1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.locked__row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.locked input {
+  flex: 1;
+  min-width: 0;
+  height: 3.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--slate);
+  color: var(--ink-strong);
+  font: 500 1.35rem / 1 var(--mono);
+  letter-spacing: 0.2em;
+}
+
+.locked input:hover {
+  border-color: var(--muted);
+}
+
+.locked input[aria-invalid] {
+  border-color: var(--red);
+}
+
+.locked button {
+  height: 3.5rem;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink-strong);
+  color: var(--slate);
+  font: 700 1.35rem / 1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.locked button:hover {
+  background: var(--muted);
+}
+
+.locked input:focus-visible,
+.locked button:focus-visible {
+  outline: 3px solid var(--ink-strong);
+  outline-offset: 2px;
+}
+
+.locked__msg {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--red);
+  font-weight: 500;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .c-rank { width: 12%; }
+  .c-total { width: 22%; }
+
+  .lb-rank,
+  .lb-total {
+    font-size: calc(var(--u) * 5);
+  }
+
+  /* Drop the column itself too, or the total cell slides into a zero-width column. */
+  .standings col.c-score {
+    display: none;
+  }
+
+  .standings th.num:nth-child(n + 3):not(:last-child),
+  .standings td.lb-score {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standings tbody tr,
+  .standings tbody tr.winner {
+    animation: none;
+  }
+}

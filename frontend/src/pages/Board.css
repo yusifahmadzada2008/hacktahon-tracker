@@ -1,0 +1,307 @@
+/* One unit = 1% of a 16:9 frame's height, so the board scales with any projector. */
+.board {
+  --u: min(1vh, 0.5625vw);
+  --lockup-size: calc(var(--u) * 2.6);
+  --rule-h: calc(var(--u) * 0.7);
+  height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  overflow: hidden;
+}
+
+.board--empty {
+  grid-template-rows: 1fr;
+  place-items: center;
+  font: 600 calc(var(--u) * 3.4) / 1.2 var(--display);
+  color: var(--muted);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3.2) calc(var(--u) * 5) calc(var(--u) * 2.6);
+}
+
+.head h1 {
+  margin: calc(var(--u) * 1.2) 0 0;
+  font: 700 calc(var(--u) * 7.4) / 0.95 var(--display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--ink-strong);
+}
+
+.head__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--u) * 1.6);
+  margin: calc(var(--u) * 1.4) 0 0;
+  font: 600 calc(var(--u) * 2.5) / 1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stale {
+  padding: calc(var(--u) * 0.5) calc(var(--u) * 1.1);
+  border: 2px solid var(--red);
+  border-radius: calc(var(--u) * 0.6);
+  color: var(--red);
+  letter-spacing: 0.04em;
+}
+
+.clock {
+  text-align: right;
+}
+
+.clock__time {
+  font: 500 calc(var(--u) * 15.5) / 0.86 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--ink-strong);
+  transition: color 600ms var(--ease-out);
+}
+
+.colon {
+  margin: 0 -0.18em;
+}
+
+.board--ended .clock__time {
+  font: 700 calc(var(--u) * 13) / 0.86 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.clock--yellow .clock__time {
+  color: var(--yellow);
+}
+
+.clock--red .clock__time {
+  color: var(--red);
+}
+
+.clock__label {
+  margin-top: calc(var(--u) * 1.2);
+  font: 600 calc(var(--u) * 2.5) / 1 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.table-wrap {
+  container-type: size;
+  min-height: 0;
+  padding: 0 calc(var(--u) * 3.4);
+}
+
+.none {
+  margin: calc(var(--u) * 6) calc(var(--u) * 1.6);
+  font: 600 calc(var(--u) * 3.4) / 1.2 var(--display);
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.c-team { width: 25%; }
+.c-status { width: 15%; }
+.c-progress { width: 15%; }
+.c-commits { width: 9%; }
+.c-ago { width: 8%; }
+
+th {
+  height: calc(var(--u) * 5.4);
+  padding: 0 calc(var(--u) * 1.6);
+  text-align: left;
+  vertical-align: bottom;
+  padding-bottom: calc(var(--u) * 1);
+  font: 600 calc(var(--u) * 1.8) / 1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+th.num,
+td.num {
+  text-align: right;
+}
+
+tbody tr {
+  /* Rows share the room left under the header, capped so 2 teams don't become billboards. */
+  height: min(max(calc(var(--u) * 11.5), 11vh), calc((100cqh - var(--u) * 5.4) / var(--rows)));
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  transition:
+    background-color 1400ms var(--ease-out),
+    color 1400ms var(--ease-out);
+}
+
+tbody tr.lit {
+  background: var(--yellow);
+  color: var(--slate);
+  transition: none;
+}
+
+.board--before tbody {
+  opacity: 0.5;
+}
+
+td {
+  padding: 0 calc(var(--u) * 1.6);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+td > div {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team {
+  font: 700 calc(var(--u) * 4) / 1.05 var(--display);
+  color: inherit;
+}
+
+.sub {
+  margin-top: calc(var(--u) * 0.5);
+  font: 400 calc(var(--u) * 1.9) / 1.2 var(--body);
+  color: color-mix(in srgb, currentColor 72%, transparent);
+}
+
+.pill {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 1.2);
+  border-radius: calc(var(--u) * 0.6);
+  font: 700 calc(var(--u) * 2.1) / 1 var(--display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.pill--blue { background: var(--blue); }
+.pill--green { background: var(--green); }
+.pill--red { background: var(--red); }
+
+.pill--idle {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  color: inherit;
+}
+
+.stages {
+  display: flex;
+  gap: calc(var(--u) * 0.5);
+}
+
+.stages i {
+  flex: 1;
+  height: calc(var(--u) * 2.6);
+  border-radius: calc(var(--u) * 0.4);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+
+.stages i.on {
+  box-shadow: none;
+}
+
+.on--blue { background: var(--blue); }
+.on--green { background: var(--green); }
+
+tr.lit .stages i:not(.on) {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--slate) 45%, transparent);
+}
+
+.commits {
+  font: 500 calc(var(--u) * 4) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.msg {
+  font: 500 calc(var(--u) * 2.6) / 1.2 var(--body);
+}
+
+.ago {
+  font: 500 calc(var(--u) * 2.6) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+/* Portrait screens (a phone checking the board) drop the strip and age columns. */
+@media (max-aspect-ratio: 1/1) {
+  .board {
+    --u: 1.1vw;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .head {
+    grid-template-columns: 1fr;
+    gap: calc(var(--u) * 3);
+  }
+
+  .clock {
+    text-align: left;
+  }
+
+  .clock__time {
+    font-size: calc(var(--u) * 22);
+  }
+
+  .head h1 {
+    font-size: calc(var(--u) * 10);
+  }
+
+  .table-wrap {
+    container-type: normal;
+  }
+
+  tbody tr {
+    height: calc(var(--u) * 16);
+  }
+
+  .team,
+  .commits {
+    font-size: calc(var(--u) * 5);
+  }
+
+  .msg {
+    font-size: calc(var(--u) * 3.4);
+  }
+
+  .sub,
+  .pill {
+    font-size: calc(var(--u) * 2.8);
+  }
+
+  .c-team { width: 34%; }
+  .c-status { width: 26%; }
+  .c-commits { width: 14%; }
+
+  /* A hidden <col> still claims its width in a fixed layout; zero it as well. */
+  col.hide-narrow {
+    width: 0;
+  }
+
+  .hide-narrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  tbody tr,
+  .clock__time {
+    transition: none;
+  }
+}

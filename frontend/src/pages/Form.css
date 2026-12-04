@@ -1,0 +1,322 @@
+/* Shared by the phone-first form pages (team check-in, jury scoring). */
+.form-page {
+  --lockup-size: 0.95rem;
+  min-height: 100vh;
+}
+
+.form-page__head,
+.form-page__form,
+.form-page__state {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+.form-page__head {
+  padding-block: 2rem 1.5rem;
+}
+
+.form-page__head h1 {
+  margin: 0.75rem 0 0;
+  font: 700 clamp(2.5rem, 11vw, 3.5rem) / 0.95 var(--display);
+  text-transform: uppercase;
+  color: var(--ink-strong);
+}
+
+.form-page__head p {
+  margin: 0.75rem 0 0;
+  max-width: 40ch;
+  color: var(--muted);
+}
+
+.form-page__state {
+  padding-top: 2.5rem;
+  font: 600 1.25rem / 1.3 var(--display);
+  color: var(--muted);
+}
+
+.form-page__form {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: 2rem 3rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field__label {
+  padding: 0;
+  font: 600 0.85rem / 1 var(--display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.form-page select,
+.form-page input:not([type='checkbox']) {
+  height: 3.5rem;
+  padding: 0 1rem;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--slate);
+  color: var(--ink-strong);
+  font: 600 1.35rem / 1 var(--display);
+}
+
+.form-page select {
+  appearance: none;
+  padding-right: 3rem;
+  background: var(--slate)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bdc1c6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 1rem center / 1.25rem;
+  cursor: pointer;
+}
+
+.form-page input[type='password'] {
+  font-family: var(--mono);
+  letter-spacing: 0.3em;
+}
+
+.form-page select:hover,
+.form-page input:not([type='checkbox']):hover {
+  border-color: var(--muted);
+}
+
+.form-page select:focus-visible,
+.form-page input:not([type='checkbox']):focus-visible,
+.form-page button:focus-visible {
+  outline: 3px solid var(--ink-strong);
+  outline-offset: 2px;
+}
+
+.form-page input[aria-invalid] {
+  border-color: var(--red);
+}
+
+.milestones {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.milestones legend {
+  margin-bottom: 0.5rem;
+}
+
+.milestone {
+  display: grid;
+  grid-template-columns: auto 1.5rem 1fr;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.75rem;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.milestone:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* The real checkbox stays in the tab order; the box beside it is its drawing. */
+.milestone input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.milestone__box {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  transition: background-color 200ms var(--ease-out);
+}
+
+.milestone__box svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: var(--slate);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.milestone:hover .milestone__box {
+  box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+.milestone input:checked + .milestone__box {
+  background: var(--blue);
+  box-shadow: none;
+}
+
+.milestone--finish input:checked + .milestone__box {
+  background: var(--green);
+}
+
+.milestone input:checked + .milestone__box svg {
+  opacity: 1;
+}
+
+.milestone input:focus-visible + .milestone__box {
+  outline: 3px solid var(--ink-strong);
+  outline-offset: 2px;
+}
+
+.milestone__n {
+  font: 500 1rem / 1 var(--mono);
+  color: var(--muted);
+}
+
+.milestone__label {
+  font: 600 1.35rem / 1.1 var(--display);
+  color: var(--ink);
+}
+
+.milestone input:checked ~ .milestone__label {
+  color: var(--ink-strong);
+}
+
+.form-page button {
+  height: 3.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink-strong);
+  color: var(--slate);
+  font: 700 1.35rem / 1 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out);
+}
+
+.form-page button:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.form-page button:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.notice {
+  min-height: 1.5em;
+  margin: -0.75rem 0 0;
+  font-weight: 500;
+}
+
+.notice--hint {
+  color: var(--muted);
+}
+
+.notice--ok {
+  color: var(--green);
+}
+
+.notice--error {
+  color: var(--red);
+}
+
+.field__hint {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.form-page input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.form-page input:user-invalid {
+  border-color: var(--red);
+}
+
+.scores {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.scores legend {
+  margin-bottom: 0.5rem;
+}
+
+.score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+
+.score__text {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.score__label {
+  font: 600 1.35rem / 1.1 var(--display);
+  color: var(--ink-strong);
+}
+
+.score__hint {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.score__entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.form-page .score input {
+  width: 4.75rem;
+  padding: 0;
+  text-align: center;
+  font: 500 1.5rem / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.score input::-webkit-inner-spin-button,
+.score input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.score__max {
+  width: 2.75rem;
+  font: 500 1rem / 1 var(--mono);
+  color: var(--muted);
+}
+
+.score--total {
+  border-bottom: 1px solid var(--line);
+}
+
+.score__sum {
+  width: 4.75rem;
+  text-align: center;
+  font: 500 2rem / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestone__box,
+  .form-page button {
+    transition: none;
+  }
+}
