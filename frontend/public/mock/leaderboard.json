@@ -1,0 +1,59 @@
+{
+  "isVisible": false,
+  "rankings": [
+    {
+      "rank": 1,
+      "teamId": "team-1",
+      "teamName": "Code Benders",
+      "juryScore": 62.0,
+      "qualityScore": 18.5,
+      "processScore": 9.0,
+      "totalScore": 89.5
+    },
+    {
+      "rank": 2,
+      "teamId": "team-6",
+      "teamName": "Merge Conflict",
+      "juryScore": 59.5,
+      "qualityScore": 17.0,
+      "processScore": 8.5,
+      "totalScore": 85.0
+    },
+    {
+      "rank": 3,
+      "teamId": "team-2",
+      "teamName": "Syntax Error",
+      "juryScore": 55.0,
+      "qualityScore": 16.0,
+      "processScore": 8.0,
+      "totalScore": 79.0
+    },
+    {
+      "rank": 4,
+      "teamId": "team-4",
+      "teamName": "Byte Me",
+      "juryScore": 51.0,
+      "qualityScore": 14.5,
+      "processScore": 9.5,
+      "totalScore": 75.0
+    },
+    {
+      "rank": 5,
+      "teamId": "team-3",
+      "teamName": "Null Pointers",
+      "juryScore": 48.5,
+      "qualityScore": 15.0,
+      "processScore": 7.0,
+      "totalScore": 70.5
+    },
+    {
+      "rank": 6,
+      "teamId": "team-5",
+      "teamName": "Kahve & Kod",
+      "juryScore": 41.0,
+      "qualityScore": 12.0,
+      "processScore": 5.5,
+      "totalScore": 58.5
+    }
+  ]
+}
