@@ -14,6 +14,7 @@
   --body: 'Barlow', system-ui, sans-serif;
   --mono: 'Roboto Mono', ui-monospace, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 3rem;
 
   color-scheme: dark;
   background: var(--slate);
@@ -54,4 +55,62 @@ body {
     var(--yellow) 50% 75%,
     var(--green) 75%
   );
+}
+
+/* Page navigation. In flow on form pages; on projected pages it overlays the top
+   edge and slides away when the pointer is idle, so the projector shows only the board. */
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 0 1.25rem;
+  background: var(--slate);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.nav a {
+  flex: none;
+  padding: 1rem 0 calc(1rem - 3px);
+  border-bottom: 3px solid transparent;
+  font: 600 0.95rem / 1 var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 150ms var(--ease-out);
+}
+
+.nav a:hover {
+  color: var(--ink-strong);
+}
+
+.nav a[aria-current='page'] {
+  border-bottom-color: var(--ink-strong);
+  color: var(--ink-strong);
+}
+
+.nav a:focus-visible {
+  outline: 3px solid var(--ink-strong);
+  outline-offset: -3px;
+}
+
+.nav--overlay {
+  position: fixed;
+  height: var(--nav-h);
+  box-sizing: border-box;
+  inset: 0 0 auto;
+  z-index: 10;
+  transition: transform 400ms var(--ease-out);
+}
+
+.nav--asleep:not(:focus-within, :hover) {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav a {
+    transition: none;
+  }
 }

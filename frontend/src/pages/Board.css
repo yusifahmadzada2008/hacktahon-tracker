@@ -21,7 +21,8 @@
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: calc(var(--u) * 4);
-  padding: calc(var(--u) * 3.2) calc(var(--u) * 5) calc(var(--u) * 2.6);
+  /* Top padding clears the overlay nav (App.tsx) so it never covers the lockup. */
+  padding: calc(var(--nav-h) + var(--u) * 1.6) calc(var(--u) * 5) calc(var(--u) * 2.6);
 }
 
 .head h1 {
