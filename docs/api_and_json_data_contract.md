@@ -179,5 +179,57 @@ Combines average jury scores (70 pts), automated code quality score (20 pts), an
 
 ## 5. Internal Endpoints (CLI & Admin Sync)
 
-* **`GET /api/cutoff-commits`**: Returns the locked commit hash prior to `endTime` for each team repository so the quality CLI evaluates the exact deadline snapshot.
-* **`POST /api/scores/automated`**: Accepts automated `qualityScore` (from the CLI) and `processScore` (from the process check script) to update the database.
+Admin-only endpoints take the admin key in the `X-Admin-Key` header and answer `401` without it.
+
+### `GET /api/cutoff-commits`
+
+The commit each team repo pointed at when time ran out, so the quality CLI evaluates the deadline snapshot. Only pushes GitHub received strictly before `endTime` count (GitHub's push time, not the commit's own timestamp, which teams can fake). `ref` is the default branch, or the most recently pushed branch if the default branch was never pushed. `locked` turns `true` once `endTime` has passed; before that the hashes are still moving.
+
+```json
+{
+  "locked": true,
+  "cutoffTime": "2026-12-12T16:00:00Z",
+  "teams": [
+    {
+      "teamId": "team-1",
+      "teamName": "Code Benders",
+      "repoName": "code-benders",
+      "language": "Python",
+      "repoUrl": "https://github.com/org-name/code-benders",
+      "cloneUrl": "https://github.com/org-name/code-benders.git",
+      "ref": "refs/heads/main",
+      "commitHash": "a1b2c3d4e5f6...(40 chars)",
+      "pushedAt": "2026-12-12T15:58:41Z"
+    },
+    {
+      "teamId": "team-2", "teamName": "Syntax Error", "repoName": "syntax-error", "language": "TypeScript",
+      "repoUrl": null, "cloneUrl": null, "ref": null, "commitHash": null, "pushedAt": null
+    }
+  ]
+}
+```
+
+### `POST /api/scores/automated` (admin)
+
+Quality (`0–20`, from the quality CLI; convert the 0–100 score with `score100 / 5`) and process (`0–10`, from the process script). Both fields are optional; an omitted field keeps its stored value, so the two tools can post separately. Unknown `teamId` → `404`, out-of-range value → `422`.
+
+```json
+{
+  "scores": [
+    { "teamId": "team-1", "qualityScore": 18.5 },
+    { "teamId": "team-2", "qualityScore": 16.0, "processScore": 8 }
+  ]
+}
+```
+
+### `PUT /api/admin/leaderboard` (admin)
+
+`{ "visible": true }` makes the leaderboard public for everyone (also sets `isLeaderboardVisible` on the board). Without this, `GET /api/leaderboard` returns rankings only to requests carrying a valid `X-Admin-Key`; a wrong key gets `401`.
+
+### `POST /api/github/webhook`
+
+GitHub organisation webhook (`push` and `repository` events, JSON, signed with `X-Hub-Signature-256`). Not for manual use; see `backend/README.md`.
+
+### Errors
+
+Every error body has the same shape as the check-in errors: `{ "success": false, "message": "..." }`. A wrong team PIN five times within a minute gets `429` for that team.
