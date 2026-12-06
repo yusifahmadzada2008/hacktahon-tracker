@@ -1,6 +1,7 @@
 # Private Keys (GitHub Token etc)
 .env
 .env.*
+!.env.example
 
 # JavaScript / Node.js (Frontend & Backend)
 node_modules/
@@ -21,3 +22,9 @@ Thumbs.db
 PRODUCT.md
 DESIGN.md
 .impeccable/
+
+# Backend runtime data (team PINs, SQLite database)
+backend/teams.json
+*.db
+*.db-wal
+*.db-shm
